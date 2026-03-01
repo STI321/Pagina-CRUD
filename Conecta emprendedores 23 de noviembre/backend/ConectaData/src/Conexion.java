@@ -4,9 +4,9 @@ import java.sql.SQLException;
 
 public class Conexion {
     // Configuración de la base de datos
-    private static final String URL = "jdbc:mysql://localhost:3306/nombre_tu_db";
+    private static final String URL = "jdbc:mysql://localhost:3306/conecta_emprendedores";
     private static final String USER = "root";
-    private static final String PASS = "tu_password"; // Pon aquí tu contraseña de MySQL
+    private static final String PASS = "Stiven"; // Pon aquí tu contraseña de MySQL
 
     public static Connection conectar() {
         Connection con = null;
