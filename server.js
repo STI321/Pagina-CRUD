@@ -99,7 +99,7 @@ document.getElementById("direccion").value = "";
 // CONSULTAR POR CORREO
 function consultarCorreo(){
 
-const correo = document.getElementById("correoBuscar").value;
+const correo = document.getElementById("correobuscar").value;
 
 if(!correo){
 alert("Ingrese un correo para consultar");
@@ -130,7 +130,7 @@ document.getElementById("direccion").value = data[0].direccion;
 // ACTUALIZAR POR CORREO
 function actualizarCorreo(){
 
-const correo = document.getElementById("correoBuscar").value;
+const correo = document.getElementById("correobuscar").value;
 
 if(!correo){
 alert("Primero consulte un correo");
