@@ -1,270 +1,141 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Lista de Emprendedores</title>
-
-<style>
-/* Estilos generales */
-body {
-font-family: Arial, sans-serif;
-background: #f4f4f4;
-text-align: center;
-padding: 20px;
-}
-
-/* Estilos del formulario */
-.formulario {
-background: white;
-padding: 20px;
-border-radius: 8px;
-width: 80%;
-margin: 20px auto;
-box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-}
-
-input {
-padding: 10px;
-margin: 5px;
-border: 1px solid #ccc;
-border-radius: 4px;
-width: 15%; /* Ajuste para que se vean en línea */
-}
-
-button.btn-guardar {
-padding: 10px 20px;
-background: #27ae60;
-color: white;
-border: none;
-border-radius: 4px;
-cursor: pointer;
-}
-
-/* Estilos de la tabla */
-table {
-border-collapse: collapse;
-width: 90%;
-margin: 20px auto;
-background: white;
-}
-
-th, td {
-border: 1px solid #ccc;
-padding: 12px;
-}
-
-th {
-background: #2c3e50;
-color: white;
-}
-
-.btn-borrar {
-background: #e74c3c;
-color: white;
-border: none;
-padding: 8px 12px;
-cursor: pointer;
-border-radius: 4px;
-}
-</style>
+    <meta charset="UTF-8">
+    <title>Lista de Emprendedores</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; padding: 20px; }
+        .formulario, .form-container { background: white; padding: 20px; border-radius: 8px; width: 80%; margin: 20px auto; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        input { padding: 10px; margin: 5px; border: 1px solid #ccc; border-radius: 4px; width: 15%; }
+        table { border-collapse: collapse; width: 90%; margin: 20px auto; background: white; }
+        th, td { border: 1px solid #ccc; padding: 12px; }
+        th { background: #2c3e50; color: white; }
+        .btn-borrar { background: #e74c3c; color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 4px; }
+        .btn-update { background: #27ae60; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+    </style>
 </head>
 <body>
 
-<h1>Emprendedores Registrados</h1>
+    <h1>Emprendedores Registrados</h1>
 
-<div class="formulario">
-<h2>Registrar Nuevo</h2>
-<input type="text" id="nombre" placeholder="Nombre">
-<input type="text" id="proyecto" placeholder="Proyecto">
-<input type="email" id="correo" placeholder="Correo">
-<input type="number" id="telefono" placeholder="Teléfono">
-<input type="text" id="direccion" placeholder="Dirección">
-<button class="btn-guardar" onclick="guardar()">Guardar</button>
-</div>
-
-// Sección para consultar y actualizar por correo electrónico
-<h2>Consultar/Actualizar por Correo</h2>
-<input type="email" id="correo" placeholder="Correo a Consultar/Actualizar">
-
-
-<button onclick="consultarCorreo()">Consultar</button>
-<button onclick="actualizarCorreo()">Actualizar</button>
-
-
-<table id="tabla">
-<thead>
-<tr>
-<th>ID</th>
-<th>Nombre</th>
-<th>Proyecto</th>
-<th>Correo</th>
-<th>Teléfono</th>
-<th>Dirección</th>
-<th>Acciones</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
-
-
-<h2>Gestión de Usuarios</h2>
-    
-    <div>
-        <input type="number" id="userId" placeholder="ID del usuario (1-10)">
-        <button onclick="consultarUsuario()">Consultar</button>
+    <div class="formulario">
+        <h2>Registrar Nuevo</h2>
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="text" id="proyecto" placeholder="Proyecto">
+        <input type="email" id="correo" placeholder="Correo">
+        <input type="number" id="telefono" placeholder="Teléfono">
+        <input type="text" id="direccion" placeholder="Dirección">
+        <button onclick="guardar()">Guardar</button>
     </div>
 
-    <hr>
+    <table id="tabla">
+        <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Proyecto</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 
-    <div id="formActualizar" style="display:none;">
-        <h3>Editar Datos</h3>
-        <label>Nombre:</label>
-        <input type="text" id="editName"><br><br>
-        <label>Email:</label>
-        <input type="email" id="editEmail"><br><br>
-        <button onclick="actualizarUsuario()">Guardar Cambios</button>
+    <div class="form-container">
+        <h3>Consultar y Editar por ID</h3>
+        <input type="number" id="id_busqueda" placeholder="Ingrese ID">
+        <button onclick="consultarPorId()">Buscar</button>
+        <hr>
+        <div id="areaEdicion" style="display:none; text-align: left; max-width: 400px; margin: auto;">
+            <label>Nombre:</label> <input type="text" id="nombre_edit" style="width:100%"><br>
+            <label>Proyecto:</label> <input type="text" id="proyecto_edit" style="width:100%"><br>
+            <label>Correo:</label> <input type="email" id="correo_edit" style="width:100%"><br>
+            <label>Teléfono:</label> <input type="text" id="telefono_edit" style="width:100%"><br>
+            <label>Dirección:</label> <input type="text" id="direccion_edit" style="width:100%"><br>
+            <button class="btn-update" onclick="actualizarRegistro()">Guardar Cambios</button>
+        </div>
+        <p id="feedback"></p>
     </div>
 
-    <p id="mensaje"></p>
+    <script>
+        const API_URL = "http://localhost:3000/emprendedores";
 
+        // CARGAR TABLA
+        const cargar = () => {
+            fetch(API_URL)
+                .then(res => res.json())
+                .then(data => {
+                    const tbody = document.querySelector("#tabla tbody");
+                    tbody.innerHTML = data.map(emp => `
+                        <tr>
+                            <td>${emp.id_emprendedor}</td>
+                            <td>${emp.nombre}</td>
+                            <td>${emp.proyecto}</td>
+                            <td>${emp.correo}</td>
+                            <td>${emp.telefono}</td>
+                            <td>${emp.direccion}</td>
+                            <td><button class="btn-borrar" onclick="eliminar(${emp.id_emprendedor})">Eliminar</button></td>
+                        </tr>
+                    `).join('');
+                });
+        };
 
-<script>
-// Configuración de la URL de tu API en Node.js
-const API_URL = "http://localhost:3000/emprendedores";
+        // GUARDAR NUEVO
+        const guardar = () => {
+            const datos = {
+                nombre: document.getElementById("nombre").value,
+                proyecto: document.getElementById("proyecto").value,
+                correo: document.getElementById("correo").value,
+                telefono: document.getElementById("telefono").value,
+                direccion: document.getElementById("direccion").value
+            };
+            fetch(API_URL, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(datos)
+            }).then(() => { alert("Guardado"); cargar(); });
+        };
 
-// 1. Función para CARGAR y mostrar datos
-const cargar = () => {
-fetch(API_URL)
-.then(res => res.json())
-.then(data => {
-const tabla = document.querySelector("#tabla tbody");
-tabla.innerHTML = ""; // Limpiar tabla antes de rellenar
+        // CONSULTAR POR ID (CORREGIDO)
+        async function consultarPorId() {
+            const id = document.getElementById('id_busqueda').value;
+            const res = await fetch(`${API_URL}/${id}`);
+            const data = await res.json();
+            
+            if(data && data.id_emprendedor) {
+                document.getElementById('nombre_edit').value = data.nombre;
+                document.getElementById('proyecto_edit').value = data.proyecto;
+                document.getElementById('correo_edit').value = data.correo;
+                document.getElementById('telefono_edit').value = data.telefono;
+                document.getElementById('direccion_edit').value = data.direccion;
+                document.getElementById('areaEdicion').style.display = 'block';
+                document.getElementById('feedback').innerText = "";
+            } else {
+                alert("ID no encontrado");
+            }
+        }
 
-data.forEach(emprendedor => {
-tabla.innerHTML += `
-<tr>
-<td>${emprendedor.id_emprendedor}</td>
-<td>${emprendedor.nombre}</td>
-<td>${emprendedor.proyecto}</td>
-<td>${emprendedor.correo}</td>
-<td>${emprendedor.telefono}</td>
-<td>${emprendedor.direccion}</td>
-<td>
-<button class="btn-borrar" onclick="eliminar(${emprendedor.id_emprendedor})">Eliminar</button>
-</td>
-</tr>
-`;
-});
-})
-.catch(err => console.error("Error al cargar datos:", err));
-};
+        // ACTUALIZAR (CORREGIDO)
+        async function actualizarRegistro() {
+            const id = document.getElementById('id_busqueda').value;
+            const datos = {
+                nombre: document.getElementById('nombre_edit').value,
+                proyecto: document.getElementById('proyecto_edit').value,
+                correo: document.getElementById('correo_edit').value,
+                telefono: document.getElementById('telefono_edit').value,
+                direccion: document.getElementById('direccion_edit').value
+            };
+            await fetch(`${API_URL}/${id}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(datos)
+            });
+            alert("Actualizado");
+            cargar();
+        }
 
-// 2. Función para GUARDAR nuevo registro
-const guardar = () => {
-// Captura de valores
-const nombre = document.querySelector("#nombre").value;
-const proyecto = document.querySelector("#proyecto").value;
-const correo = document.querySelector("#correo").value;
-const telefono = document.querySelector("#telefono").value;
-const direccion = document.querySelector("#direccion").value;
+        // ELIMINAR
+        const eliminar = (id) => {
+            if(confirm("¿Eliminar?")) {
+                fetch(`${API_URL}/${id}`, { method: 'DELETE' }).then(() => cargar());
+            }
+        };
 
-// Validación simple
-if (!nombre || !proyecto) {
-alert("Por favor llena los campos principales");
-return;
-}
-
-const datos = { nombre, proyecto, correo, telefono, direccion };
-
-fetch(API_URL, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify(datos)
-})
-.then(res => res.json())
-.then(data => {
-alert("Emprendedor Guardado");
-cargar(); // Actualizar la tabla
-limpiarFormulario(); // Función extra para limpiar inputs
-})
-.catch(err => console.error("Error al guardar:", err));
-};
-
-// 3. Función para ELIMINAR registro
-const eliminar = (id) => {
-if (confirm("¿Estás seguro de que deseas eliminar este registro?")) {
-fetch(`${API_URL}/${id}`, {
-method: 'DELETE'
-})
-.then(res => res.json())
-.then(data => {
-cargar(); // Actualizar la tabla
-})
-.catch(err => console.error("Error al eliminar:", err));
-}
-};
-
-// Función extra para limpiar los cuadros de texto
-const limpiarFormulario = () => {
-document.querySelector("#nombre").value = "";
-document.querySelector("#proyecto").value = "";
-document.querySelector("#correo").value = "";
-document.querySelector("#telefono").value = "";
-document.querySelector("#direccion").value = "";
-};
-
-// Ejecutar carga al abrir la página
-cargar();
-
-
-
-function consultarCorreo(){
-
-const correo = document.getElementById("correo").value;
-
-fetch("http://localhost:3000/emprendedores/correo/"+correo)
-.then(res => res.json())
-.then(data => {
-
-document.getElementById("nombre").value = data[0].nombre;
-document.getElementById("proyecto").value = data[0].proyecto;
-document.getElementById("telefono").value = data[0].telefono;
-document.getElementById("direccion").value = data[0].direccion;
-
-});
-
-}
-
-
-function actualizarCorreo(){
-
-const correo = document.getElementById("correo").value;
-
-fetch("http://localhost:3000/emprendedores/correo/"+correo,{
-method:"PUT",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-nombre:document.getElementById("nombre").value,
-proyecto:document.getElementById("proyecto").value,
-telefono:document.getElementById("telefono").value,
-direccion:document.getElementById("direccion").value
-})
-})
-.then(res=>res.json())
-.then(data=>{
-alert(data.mensaje);
-});
-
-}
-
-
-
-
-</script>
+        cargar();
+    </script>
 </body>
 </html>
-
