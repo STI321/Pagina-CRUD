@@ -67,6 +67,54 @@ res.json({ mensaje: "Eliminado correctamente" });
 });
 
 
+// --- RUTA PARA CONSULTAR POR CORREO ---
+app.get("/emprendedores/correo/:correo", (req, res) => {
+
+const correo = req.params.correo;
+
+conexion.query(
+"SELECT * FROM emprendedores WHERE correo = ?",
+[correo],
+(error, resultado) => {
+
+if(error){
+console.log("Error al consultar:", error);
+res.status(500).json({mensaje:"Error al consultar"});
+}else{
+res.json(resultado);
+}
+
+});
+
+});
+
+
+// --- RUTA PARA ACTUALIZAR POR CORREO ---
+app.put("/emprendedores/correo/:correo", (req, res) => {
+
+const correo = req.params.correo;
+
+const { nombre, proyecto, telefono, direccion } = req.body;
+
+const sql = `
+UPDATE emprendedores
+SET nombre=?, proyecto=?, telefono=?, direccion=?
+WHERE correo=?
+`;
+
+conexion.query(sql,[nombre, proyecto, telefono, direccion, correo],(error, resultado)=>{
+
+if(error){
+console.log("Error al actualizar:", error);
+res.status(500).json({mensaje:"Error al actualizar"});
+}else{
+res.json({mensaje:"Datos actualizados correctamente"});
+}
+
+});
+
+});
+
 
 app.listen(3000, ()=>{
     console.log("Servidor corriendo en puerto 3000");
