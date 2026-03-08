@@ -1,4 +1,3 @@
-// URL de la API
 const API_URL = "http://localhost:3000/emprendedores";
 
 
@@ -10,7 +9,7 @@ fetch(API_URL)
 .then(data => {
 
 const tabla = document.querySelector("#tabla tbody");
-tabla.innerHTML = "";
+tabla.innerHTML="";
 
 data.forEach(emp => {
 
@@ -31,20 +30,23 @@ tabla.innerHTML += `
 });
 
 })
-.catch(error => console.log("Error al cargar:", error));
+.catch(error => console.log("Error:",error));
 
 }
+
 
 
 // GUARDAR EMPRENDEDOR
 function guardar(){
 
 const datos = {
+
 nombre: document.getElementById("nombre").value,
 proyecto: document.getElementById("proyecto").value,
 correo: document.getElementById("correo").value,
 telefono: document.getElementById("telefono").value,
 direccion: document.getElementById("direccion").value
+
 };
 
 fetch(API_URL,{
@@ -56,13 +58,18 @@ body:JSON.stringify(datos)
 })
 .then(res => res.json())
 .then(data => {
-alert("Emprendedor guardado");
-cargar();
+
+alert("Emprendedor registrado");
+
 limpiarFormulario();
+
+cargar();
+
 })
-.catch(error => console.log("Error:", error));
+.catch(error => console.log("Error:",error));
 
 }
+
 
 
 // ELIMINAR EMPRENDEDOR
@@ -75,34 +82,25 @@ method:"DELETE"
 })
 .then(res => res.json())
 .then(data => {
+
 cargar();
+
 })
-.catch(error => console.log("Error:", error));
+.catch(error => console.log("Error:",error));
 
 }
 
 }
 
-
-// LIMPIAR FORMULARIO
-function limpiarFormulario(){
-
-document.getElementById("nombre").value = "";
-document.getElementById("proyecto").value = "";
-document.getElementById("correo").value = "";
-document.getElementById("telefono").value = "";
-document.getElementById("direccion").value = "";
-
-}
 
 
 // CONSULTAR POR CORREO
 function consultarCorreo(){
 
-const correo = document.getElementById("correobuscar").value;
+const correo = document.getElementById("correoBuscar").value;
 
 if(!correo){
-alert("Ingrese un correo para consultar");
+alert("Ingrese un correo");
 return;
 }
 
@@ -122,15 +120,16 @@ document.getElementById("telefono").value = data[0].telefono;
 document.getElementById("direccion").value = data[0].direccion;
 
 })
-.catch(error => console.log("Error:", error));
+.catch(error => console.log("Error:",error));
 
 }
+
 
 
 // ACTUALIZAR POR CORREO
 function actualizarCorreo(){
 
-const correo = document.getElementById("correobuscar").value;
+const correo = document.getElementById("correoBuscar").value;
 
 if(!correo){
 alert("Primero consulte un correo");
@@ -138,10 +137,12 @@ return;
 }
 
 const datos = {
+
 nombre: document.getElementById("nombre").value,
 proyecto: document.getElementById("proyecto").value,
 telefono: document.getElementById("telefono").value,
 direccion: document.getElementById("direccion").value
+
 };
 
 fetch(API_URL + "/correo/" + correo,{
@@ -153,12 +154,31 @@ body:JSON.stringify(datos)
 })
 .then(res => res.json())
 .then(data => {
+
 alert("Datos actualizados correctamente");
+
+limpiarFormulario();
+
 cargar();
+
 })
-.catch(error => console.log("Error:", error));
+.catch(error => console.log("Error:",error));
 
 }
+
+
+
+// LIMPIAR FORMULARIO
+function limpiarFormulario(){
+
+document.getElementById("nombre").value="";
+document.getElementById("proyecto").value="";
+document.getElementById("correo").value="";
+document.getElementById("telefono").value="";
+document.getElementById("direccion").value="";
+
+}
+
 
 
 // CARGAR DATOS AL ABRIR LA PAGINA

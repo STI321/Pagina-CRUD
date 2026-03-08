@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Lista de Emprendedores</title>
+<title>Gestión de Emprendedores</title>
 
 <style>
 body{
@@ -30,7 +30,7 @@ width:15%;
 }
 
 button{
-padding:10px 20px;
+padding:10px 15px;
 border:none;
 border-radius:4px;
 cursor:pointer;
@@ -56,7 +56,7 @@ background:white;
 
 th,td{
 border:1px solid #ccc;
-padding:12px;
+padding:10px;
 }
 
 th{
@@ -69,7 +69,7 @@ color:white;
 
 <body>
 
-<h1>Emprendedores Registrados</h1>
+<h1>Lista de Emprendedores</h1>
 
 <div class="formulario">
 
@@ -81,18 +81,20 @@ color:white;
 <input type="number" id="telefono" placeholder="Teléfono">
 <input type="text" id="direccion" placeholder="Dirección">
 
+<br><br>
+
 <button class="btn-guardar" onclick="guardar()">Guardar</button>
 
 </div>
 
-<!-- CONSULTAR Y ACTUALIZAR -->
 
 <h2>Consultar / Actualizar por Correo</h2>
 
-<input type="email" id="correobuscar" placeholder="Correo a consultar">
+<input type="email" id="correoBuscar" placeholder="Correo a consultar">
 
 <button onclick="consultarCorreo()">Consultar</button>
 <button onclick="actualizarCorreo()">Actualizar</button>
+
 
 <table id="tabla">
 
@@ -112,159 +114,8 @@ color:white;
 
 </table>
 
-<script>
 
-const API_URL="http://localhost:3000/emprendedores";
-
-
-function cargar(){
-
-fetch(API_URL)
-.then(res=>res.json())
-.then(data=>{
-
-const tabla=document.querySelector("#tabla tbody");
-tabla.innerHTML="";
-
-data.forEach(emp=>{
-
-tabla.innerHTML+=`
-<tr>
-<td>${emp.id_emprendedor}</td>
-<td>${emp.nombre}</td>
-<td>${emp.proyecto}</td>
-<td>${emp.correo}</td>
-<td>${emp.telefono}</td>
-<td>${emp.direccion}</td>
-<td>
-<button class="btn-borrar" onclick="eliminar(${emp.id_emprendedor})">Eliminar</button>
-</td>
-</tr>
-`;
-
-});
-
-});
-
-}
-
-
-
-function guardar(){
-
-const datos={
-nombre:document.getElementById("nombre").value,
-proyecto:document.getElementById("proyecto").value,
-correo:document.getElementById("correo").value,
-telefono:document.getElementById("telefono").value,
-direccion:document.getElementById("direccion").value
-};
-
-fetch(API_URL,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify(datos)
-})
-.then(res=>res.json())
-.then(data=>{
-alert("Emprendedor guardado");
-cargar();
-limpiar();
-});
-
-}
-
-
-
-function eliminar(id){
-
-if(confirm("¿Eliminar emprendedor?")){
-
-fetch(API_URL+"/"+id,{
-method:"DELETE"
-})
-.then(res=>res.json())
-.then(data=>{
-cargar();
-});
-
-}
-
-}
-
-
-
-function limpiar(){
-
-document.getElementById("nombre").value="";
-document.getElementById("proyecto").value="";
-document.getElementById("correo").value="";
-document.getElementById("telefono").value="";
-document.getElementById("direccion").value="";
-
-}
-
-
-
-function consultarCorreo(){
-
-const correo=document.getElementById("correobuscar").value;
-
-fetch(API_URL+"/correo/"+correo)
-.then(res=>res.json())
-.then(data=>{
-
-if(data.length==0){
-
-alert("No se encontró el emprendedor");
-return;
-
-}
-
-document.getElementById("nombre").value=data[0].nombre;
-document.getElementById("proyecto").value=data[0].proyecto;
-document.getElementById("correo").value=data[0].correo;
-document.getElementById("telefono").value=data[0].telefono;
-document.getElementById("direccion").value=data[0].direccion;
-
-});
-
-}
-
-
-
-function actualizarCorreo(){
-
-const correo=document.getElementById("correoBuscar").value;
-
-const datos={
-nombre:document.getElementById("nombre").value,
-proyecto:document.getElementById("proyecto").value,
-telefono:document.getElementById("telefono").value,
-direccion:document.getElementById("direccion").value
-};
-
-fetch(API_URL+"/correo/"+correo,{
-method:"PUT",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify(datos)
-})
-.then(res=>res.json())
-.then(data=>{
-alert("Datos actualizados");
-cargar();
-});
-
-}
-
-
-cargar();
-
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
