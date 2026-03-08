@@ -1,5 +1,44 @@
 const API_URL = "http://localhost:3000/emprendedores";
 
+const express = require("express");
+const mysql = require("mysql2");
+const cors = require("cors");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+const conexion = mysql.createConnection({
+host: "localhost",
+user: "root",
+password: "Stiven",
+database: "conecta_emprendedores"
+});
+
+conexion.connect((error)=>{
+if(error){
+console.log("Error de conexión:", error);
+}else{
+console.log("Conectado a la base de datos");
+}
+});
+
+app.get("/emprendedores",(req,res)=>{
+
+conexion.query("SELECT * FROM emprendedores",(error,resultado)=>{
+
+if(error){
+console.log(error);
+}else{
+res.json(resultado);
+}
+
+});
+
+});
+
+
 
 // CARGAR EMPRENDEDORES
 function cargar(){
