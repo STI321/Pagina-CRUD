@@ -1,4 +1,3 @@
-const API_URL = "http://localhost:3000/emprendedores";
 
 const express = require("express");
 const mysql = require("mysql2");
