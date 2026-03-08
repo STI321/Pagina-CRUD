@@ -108,6 +108,28 @@ border-radius: 4px;
 </tbody>
 </table>
 
+
+<h2>Gestión de Usuarios</h2>
+    
+    <div>
+        <input type="number" id="userId" placeholder="ID del usuario (1-10)">
+        <button onclick="consultarUsuario()">Consultar</button>
+    </div>
+
+    <hr>
+
+    <div id="formActualizar" style="display:none;">
+        <h3>Editar Datos</h3>
+        <label>Nombre:</label>
+        <input type="text" id="editName"><br><br>
+        <label>Email:</label>
+        <input type="email" id="editEmail"><br><br>
+        <button onclick="actualizarUsuario()">Guardar Cambios</button>
+    </div>
+
+    <p id="mensaje"></p>
+
+
 <script>
 // Configuración de la URL de tu API en Node.js
 const API_URL = "http://localhost:3000/emprendedores";
@@ -238,6 +260,8 @@ alert(data.mensaje);
 });
 
 }
+
+
 
 
 </script>
