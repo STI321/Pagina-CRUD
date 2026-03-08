@@ -89,7 +89,7 @@ color:white;
 
 <h2>Consultar / Actualizar por Correo</h2>
 
-<input type="email" id="correoBuscar" placeholder="Correo a consultar">
+<input type="email" id="correobuscar" placeholder="Correo a consultar">
 
 <button onclick="consultarCorreo()">Consultar</button>
 <button onclick="actualizarCorreo()">Actualizar</button>
@@ -210,7 +210,7 @@ document.getElementById("direccion").value="";
 
 function consultarCorreo(){
 
-const correo=document.getElementById("correoBuscar").value;
+const correo=document.getElementById("correobuscar").value;
 
 fetch(API_URL+"/correo/"+correo)
 .then(res=>res.json())
