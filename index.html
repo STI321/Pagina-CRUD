@@ -1,171 +1,171 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Lista de Emprendedores</title>
+<meta charset="UTF-8">
+<title>Lista de Emprendedores</title>
 
-    <style>
-        /* Estilos generales */
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            text-align: center;
-            padding: 20px;
-        }
+<style>
+/* Estilos generales */
+body {
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+text-align: center;
+padding: 20px;
+}
 
-        /* Estilos del formulario */
-        .formulario {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            width: 80%;
-            margin: 20px auto;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-        }
+/* Estilos del formulario */
+.formulario {
+background: white;
+padding: 20px;
+border-radius: 8px;
+width: 80%;
+margin: 20px auto;
+box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+}
 
-        input {
-            padding: 10px;
-            margin: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            width: 15%; /* Ajuste para que se vean en línea */
-        }
+input {
+padding: 10px;
+margin: 5px;
+border: 1px solid #ccc;
+border-radius: 4px;
+width: 15%; /* Ajuste para que se vean en línea */
+}
 
-        button.btn-guardar {
-            padding: 10px 20px;
-            background: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
+button.btn-guardar {
+padding: 10px 20px;
+background: #27ae60;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
 
-        /* Estilos de la tabla */
-        table {
-            border-collapse: collapse;
-            width: 90%;
-            margin: 20px auto;
-            background: white;
-        }
+/* Estilos de la tabla */
+table {
+border-collapse: collapse;
+width: 90%;
+margin: 20px auto;
+background: white;
+}
 
-        th, td {
-            border: 1px solid #ccc;
-            padding: 12px;
-        }
+th, td {
+border: 1px solid #ccc;
+padding: 12px;
+}
 
-        th {
-            background: #2c3e50;
-            color: white;
-        }
+th {
+background: #2c3e50;
+color: white;
+}
 
-        .btn-borrar {
-            background: #e74c3c;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-    </style>
+.btn-borrar {
+background: #e74c3c;
+color: white;
+border: none;
+padding: 8px 12px;
+cursor: pointer;
+border-radius: 4px;
+}
+</style>
 </head>
 <body>
 
-    <h1>Emprendedores Registrados</h1>
+<h1>Emprendedores Registrados</h1>
 
-    <div class="formulario">
-        <h2>Registrar Nuevo</h2>
-        <input type="text" id="nombre" placeholder="Nombre">
-        <input type="text" id="proyecto" placeholder="Proyecto">
-        <input type="email" id="correo" placeholder="Correo">
-        <input type="number" id="telefono" placeholder="Teléfono">
-        <input type="text" id="direccion" placeholder="Dirección">
-        <button class="btn-guardar" onclick="guardar()">Guardar</button>
-    </div>
+<div class="formulario">
+<h2>Registrar Nuevo</h2>
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="text" id="proyecto" placeholder="Proyecto">
+<input type="email" id="correo" placeholder="Correo">
+<input type="number" id="telefono" placeholder="Teléfono">
+<input type="text" id="direccion" placeholder="Dirección">
+<button class="btn-guardar" onclick="guardar()">Guardar</button>
+</div>
 
-    <table id="tabla">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Proyecto</th>
-                <th>Correo</th>
-                <th>Teléfono</th>
-                <th>Dirección</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            </tbody>
-    </table>
+<table id="tabla">
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Proyecto</th>
+<th>Correo</th>
+<th>Teléfono</th>
+<th>Dirección</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
 
-    <script>
-        // Configuración de la URL de tu API en Node.js
-        const API_URL = "http://localhost:3000/emprendedores";
+<script>
+// Configuración de la URL de tu API en Node.js
+const API_URL = "http://localhost:3000/emprendedores";
 
-        // 1. Función para CARGAR y mostrar datos
-        const cargar = () => {
-            fetch(API_URL)
-                .then(res => res.json())
-                .then(data => {
-                    const tabla = document.querySelector("#tabla tbody");
-                    tabla.innerHTML = ""; // Limpiar tabla antes de rellenar
+// 1. Función para CARGAR y mostrar datos
+const cargar = () => {
+fetch(API_URL)
+.then(res => res.json())
+.then(data => {
+const tabla = document.querySelector("#tabla tbody");
+tabla.innerHTML = ""; // Limpiar tabla antes de rellenar
 
-                    data.forEach(emprendedor => {
-                        tabla.innerHTML += `
-                        <tr>
-                            <td>${emprendedor.id_emprendedor}</td>
-                            <td>${emprendedor.nombre}</td>
-                            <td>${emprendedor.proyecto}</td>
-                            <td>${emprendedor.correo}</td>
-                            <td>${emprendedor.telefono}</td>
-                            <td>${emprendedor.direccion}</td>
-                            <td>
-                                <button class="btn-borrar" onclick="eliminar(${emprendedor.id_emprendedor})">Eliminar</button>
-                            </td>
-                        </tr>
-                        `;
-                    });
-                })
-                .catch(err => console.error("Error al cargar datos:", err));
-        };
+data.forEach(emprendedor => {
+tabla.innerHTML += `
+<tr>
+<td>${emprendedor.id_emprendedor}</td>
+<td>${emprendedor.nombre}</td>
+<td>${emprendedor.proyecto}</td>
+<td>${emprendedor.correo}</td>
+<td>${emprendedor.telefono}</td>
+<td>${emprendedor.direccion}</td>
+<td>
+<button class="btn-borrar" onclick="eliminar(${emprendedor.id_emprendedor})">Eliminar</button>
+</td>
+</tr>
+`;
+});
+})
+.catch(err => console.error("Error al cargar datos:", err));
+};
 
-        // 2. Función para GUARDAR nuevo registro
-        const guardar = () => {
-            // Captura de valores
-            const nombre = document.querySelector("#nombre").value;
-            const proyecto = document.querySelector("#proyecto").value;
-            const correo = document.querySelector("#correo").value;
-            const telefono = document.querySelector("#telefono").value;
-            const direccion = document.querySelector("#direccion").value;
+// 2. Función para GUARDAR nuevo registro
+const guardar = () => {
+// Captura de valores
+const nombre = document.querySelector("#nombre").value;
+const proyecto = document.querySelector("#proyecto").value;
+const correo = document.querySelector("#correo").value;
+const telefono = document.querySelector("#telefono").value;
+const direccion = document.querySelector("#direccion").value;
 
-            // Validación simple
-            if (!nombre || !proyecto) {
-                alert("Por favor llena los campos principales");
-                return;
-            }
+// Validación simple
+if (!nombre || !proyecto) {
+alert("Por favor llena los campos principales");
+return;
+}
 
-            const datos = { nombre, proyecto, correo, telefono, direccion };
+const datos = { nombre, proyecto, correo, telefono, direccion };
 
-            fetch(API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(datos)
-            })
-            .then(res => res.json())
-            .then(data => {
-                alert("Emprendedor Guardado");
-                cargar(); // Actualizar la tabla
-                limpiarFormulario(); // Función extra para limpiar inputs
-            })
-            .catch(err => console.error("Error al guardar:", err));
-        };
+fetch(API_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify(datos)
+})
+.then(res => res.json())
+.then(data => {
+alert("Emprendedor Guardado");
+cargar(); // Actualizar la tabla
+limpiarFormulario(); // Función extra para limpiar inputs
+})
+.catch(err => console.error("Error al guardar:", err));
+};
 
-        // 3. Función para ELIMINAR registro
-        const eliminar = (id) => {
-            if (confirm("¿Estás seguro de que deseas eliminar este registro?")) {
-                fetch(`${API_URL}/${id}`, {
-                    method: 'DELETE'
-                })
+// 3. Función para ELIMINAR registro
+const eliminar = (id) => {
+if (confirm("¿Estás seguro de que deseas eliminar este registro?")) {
+fetch(`${API_URL}/${id}`, {
+method: 'DELETE'
+})
 .then(res => res.json())
 .then(data => {
 cargar(); // Actualizar la tabla
