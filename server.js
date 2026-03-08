@@ -1,121 +1,120 @@
-const express = require("express");
-const mysql = require("mysql2");
-const cors = require("cors");
+// REGISTRAR EMPRENDEDOR
+function registrar(){
 
-const app = express();
+const datos = {
+nombre: document.getElementById("nombre").value,
+correo: document.getElementById("correo").value,
+proyecto: document.getElementById("proyecto").value,
+telefono: document.getElementById("telefono").value,
+direccion: document.getElementById("direccion").value
+};
 
-app.use(cors());
-app.use(express.json());
-
-const conexion = mysql.createConnection({
-host: "localhost",
-user: "root",
-password: "Stiven",
-database: "conecta_emprendedores"
+fetch("http://localhost:3000/emprendedores",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(datos)
+})
+.then(res => res.json())
+.then(data => {
+alert(data.mensaje);
 });
 
-conexion.connect((error)=>{
-if(error){
-console.log("Error de conexión:", error);
-}else{
-console.log("Conectado a la base de datos");
-}
-});
-
-app.get("/emprendedores",(req,res)=>{
-
-conexion.query("SELECT * FROM emprendedores",(error,resultado)=>{
-
-if(error){
-console.log(error);
-}else{
-res.json(resultado);
 }
 
-});
 
-});
+// MOSTRAR EMPRENDEDORES
+function mostrar(){
 
-// --- RUTA PARA GUARDAR (POST) ---
-app.post("/emprendedores", (req, res) => {
-const { nombre, proyecto, correo, telefono, direccion } = req.body;
-const sql = "INSERT INTO emprendedores (nombre, proyecto, correo, telefono, direccion) VALUES (?, ?, ?, ?, ?)";
+fetch("http://localhost:3000/emprendedores")
+.then(res => res.json())
+.then(data => {
 
-conexion.query(sql, [nombre, proyecto, correo, telefono, direccion], (error, resultado) => {
-if (error) {
-console.log("Error al insertar:", error);
-res.status(500).json({ mensaje: "Error al guardar" });
-} else {
-console.log("Emprendedor guardado con éxito");
-res.json({ mensaje: "Emprendedor guardado con éxito" });
-}
-});
-});
+const tabla = document.getElementById("tabla");
+tabla.innerHTML="";
 
-// --- RUTA PARA ELIMINAR (DELETE) ---
-app.delete("/emprendedores/:id", (req, res) => {
-const id = req.params.id;
-conexion.query("DELETE FROM emprendedores WHERE id_emprendedor = ?", [id], (error, resultado) => {
-if (error) {
-console.log("Error al eliminar:", error);
-res.status(500).json({ mensaje: "Error al eliminar" });
-} else {
-console.log("Emprendedor eliminado con éxito");
-res.json({ mensaje: "Eliminado correctamente" });
-}
-});
-});
+data.forEach(emp => {
 
-
-// --- RUTA PARA CONSULTAR POR CORREO ---
-app.get("/emprendedores/correo/:correo", (req, res) => {
-
-const correo = req.params.correo;
-
-conexion.query(
-"SELECT * FROM emprendedores WHERE correo = ?",
-[correo],
-(error, resultado) => {
-
-if(error){
-console.log("Error al consultar:", error);
-res.status(500).json({mensaje:"Error al consultar"});
-}else{
-res.json(resultado);
-}
-
-});
-
-});
-
-
-// --- RUTA PARA ACTUALIZAR POR CORREO ---
-app.put("/emprendedores/correo/:correo", (req, res) => {
-
-const correo = req.params.correo;
-
-const { nombre, proyecto, telefono, direccion } = req.body;
-
-const sql = `
-UPDATE emprendedores
-SET nombre=?, proyecto=?, telefono=?, direccion=?
-WHERE correo=?
+tabla.innerHTML += `
+<tr>
+<td>${emp.id_emprendedor}</td>
+<td>${emp.nombre}</td>
+<td>${emp.correo}</td>
+<td>${emp.proyecto}</td>
+<td>${emp.telefono}</td>
+<td>${emp.direccion}</td>
+</tr>
 `;
 
-conexion.query(sql,[nombre, proyecto, telefono, direccion, correo],(error, resultado)=>{
+});
 
-if(error){
-console.log("Error al actualizar:", error);
-res.status(500).json({mensaje:"Error al actualizar"});
-}else{
-res.json({mensaje:"Datos actualizados correctamente"});
+});
+
 }
 
-});
+
+// CONSULTAR POR CORREO
+function consultarCorreo(){
+
+const correo = document.getElementById("correoBuscar").value;
+
+fetch("http://localhost:3000/emprendedores/correo/"+correo)
+.then(res => res.json())
+.then(data => {
+
+if(data.length === 0){
+alert("No se encontró el emprendedor");
+return;
+}
+
+document.getElementById("nombre").value = data[0].nombre;
+document.getElementById("proyecto").value = data[0].proyecto;
+document.getElementById("telefono").value = data[0].telefono;
+document.getElementById("direccion").value = data[0].direccion;
 
 });
 
+}
 
-app.listen(3000, ()=>{
-    console.log("Servidor corriendo en puerto 3000");
+
+// ACTUALIZAR POR CORREO
+function actualizarCorreo(){
+
+const correo = document.getElementById("correoBuscar").value;
+
+fetch("http://localhost:3000/emprendedores/correo/"+correo,{
+method:"PUT",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+nombre:document.getElementById("nombre").value,
+proyecto:document.getElementById("proyecto").value,
+telefono:document.getElementById("telefono").value,
+direccion:document.getElementById("direccion").value
+})
+})
+.then(res=>res.json())
+.then(data=>{
+alert(data.mensaje);
 });
+
+}
+
+
+// ELIMINAR EMPRENDEDOR
+function eliminar(){
+
+const id = document.getElementById("idEliminar").value;
+
+fetch("http://localhost:3000/emprendedores/"+id,{
+method:"DELETE"
+})
+.then(res=>res.json())
+.then(data=>{
+alert(data.mensaje);
+mostrar();
+});
+
+}
