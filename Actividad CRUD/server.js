@@ -10,6 +10,10 @@ const conexion = mysql.createConnection({
 host: "localhost",
 user: "root",
 password: "Stiven",
+
+
+
+
 database: "conecta_emprendedores"
 });
 
@@ -37,9 +41,9 @@ else res.json(resultado[0]); // Enviamos solo el objeto encontrado
 
 // --- RUTA: GUARDAR (POST) ---
 app.post("/emprendedores", (req, res) => {
-const { nombre, proyecto, correo, telefono, direccion } = req.body;
-const sql = "INSERT INTO emprendedores (nombre, proyecto, correo, telefono, direccion) VALUES (?, ?, ?, ?, ?)";
-conexion.query(sql, [nombre, proyecto, correo, telefono, direccion], (error, resultado) => {
+const { documento, nombre, proyecto, correo, telefono, direccion } = req.body;
+const sql = "INSERT INTO emprendedores (documento, nombre, proyecto, correo, telefono, direccion) VALUES (?, ?, ?, ?, ?, ?)";
+conexion.query(sql, [documento, nombre, proyecto, correo, telefono, direccion], (error, resultado) => {
 if (error) res.status(500).json({ mensaje: "Error al guardar" });
 else res.json({ mensaje: "Emprendedor guardado con éxito" });
 });
@@ -48,9 +52,9 @@ else res.json({ mensaje: "Emprendedor guardado con éxito" });
 // --- RUTA: ACTUALIZAR (PUT) ---
 app.put("/emprendedores/:id", (req, res) => {
 const id = req.params.id;
-const { nombre, proyecto, correo, telefono, direccion } = req.body;
-const sql = "UPDATE emprendedores SET nombre=?, proyecto=?, correo=?, telefono=?, direccion=? WHERE id_emprendedor=?";
-conexion.query(sql, [nombre, proyecto, correo, telefono, direccion, id], (error, resultado) => {
+const { documento, nombre, proyecto, correo, telefono, direccion } = req.body;
+const sql = "UPDATE emprendedores SET  documento=?, nombre=?, proyecto=?, correo=?, telefono=?, direccion=? WHERE id_emprendedor=?";
+conexion.query(sql, [documento, nombre, proyecto, correo, telefono, direccion, id], (error, resultado) => {
 if (error) res.status(500).json({ mensaje: "Error al actualizar" });
 else res.json({ mensaje: "Actualizado correctamente" });
 });
@@ -61,7 +65,10 @@ app.delete("/emprendedores/:id", (req, res) => {
 const id = req.params.id;
 conexion.query("DELETE FROM emprendedores WHERE id_emprendedor = ?", [id], (error, resultado) => {
 if (error) res.status(500).json({ mensaje: "Error al eliminar" });
-else res.json({ mensaje: "Eliminado correctamente" });
+else{
+console.log(`Emprendedor eliminado`);
+res.json({ mensaje: "Eliminado correctamente" });
+}
 });
 });
 

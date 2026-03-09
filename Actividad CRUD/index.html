@@ -20,17 +20,19 @@ th { background: #2c3e50; color: white; }
 
 <div class="formulario">
 <h2>Registrar Nuevo</h2>
+<input type="text" id="documento" placeholder="Documento">
 <input type="text" id="nombre" placeholder="Nombre">
 <input type="text" id="proyecto" placeholder="Proyecto">
 <input type="email" id="correo" placeholder="Correo">
 <input type="number" id="telefono" placeholder="Teléfono">
 <input type="text" id="direccion" placeholder="Dirección">
+
 <button onclick="guardar()">Guardar</button>
 </div>
 
 <table id="tabla">
 <thead>
-<tr><th>ID</th><th>Nombre</th><th>Proyecto</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr>
+<tr><th>ID</th><th>Documento</th><th>Nombre</th><th>Proyecto</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr>
 </thead>
 <tbody></tbody>
 </table>
@@ -41,11 +43,12 @@ th { background: #2c3e50; color: white; }
 <button onclick="consultarPorId()">Buscar</button>
 <hr>
 <div id="areaEdicion" style="display:none; text-align: left; max-width: 400px; margin: auto;">
-<label>Nombre:</label> <input type="text" id="nombre_edit" style="width:100%"><br>
-<label>Proyecto:</label> <input type="text" id="proyecto_edit" style="width:100%"><br>
-<label>Correo:</label> <input type="email" id="correo_edit" style="width:100%"><br>
-<label>Teléfono:</label> <input type="text" id="telefono_edit" style="width:100%"><br>
-<label>Dirección:</label> <input type="text" id="direccion_edit" style="width:100%"><br>
+<label>Documento:</label> <input type="text" id="documento_edit" style="width:80%"><br>
+<label>Nombre:</label> <input type="text" id="nombre_edit" style="width:80%"><br>
+<label>Proyecto:</label> <input type="text" id="proyecto_edit" style="width:80%"><br>
+<label>Correo:</label> <input type="email" id="correo_edit" style="width:80%"><br>
+<label>Teléfono:</label> <input type="text" id="telefono_edit" style="width:80%"><br>
+<label>Dirección:</label> <input type="text" id="direccion_edit" style="width:80%"><br>
 <button class="btn-update" onclick="actualizarRegistro()">Guardar Cambios</button>
 </div>
 <p id="feedback"></p>
@@ -63,6 +66,7 @@ const tbody = document.querySelector("#tabla tbody");
 tbody.innerHTML = data.map(emp => `
 <tr>
 <td>${emp.id_emprendedor}</td>
+<td>${emp.documento}</td>
 <td>${emp.nombre}</td>
 <td>${emp.proyecto}</td>
 <td>${emp.correo}</td>
@@ -77,6 +81,7 @@ tbody.innerHTML = data.map(emp => `
 // GUARDAR NUEVO
 const guardar = () => {
 const datos = {
+documento: document.getElementById("documento").value,
 nombre: document.getElementById("nombre").value,
 proyecto: document.getElementById("proyecto").value,
 correo: document.getElementById("correo").value,
@@ -97,6 +102,7 @@ const res = await fetch(`${API_URL}/${id}`);
 const data = await res.json();
 
 if(data && data.id_emprendedor) {
+document.getElementById('documento_edit').value = data.documento;
 document.getElementById('nombre_edit').value = data.nombre;
 document.getElementById('proyecto_edit').value = data.proyecto;
 document.getElementById('correo_edit').value = data.correo;
@@ -113,6 +119,7 @@ alert("ID no encontrado");
 async function actualizarRegistro() {
 const id = document.getElementById('id_busqueda').value;
 const datos = {
+documento: document.getElementById('documento_edit').value,
 nombre: document.getElementById('nombre_edit').value,
 proyecto: document.getElementById('proyecto_edit').value,
 correo: document.getElementById('correo_edit').value,
