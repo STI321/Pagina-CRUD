@@ -2,7 +2,7 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-    background-image: url('oficina\ verde.jpg');
+    background-image: url("../img/oficina_verde.png");
   background-repeat:space;
   background-size: cover;
   background-attachment: fixed;

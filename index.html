@@ -20,19 +20,18 @@ th { background: #2c3e50; color: white; }
 
 <div class="formulario">
 <h2>Registrar Nuevo</h2>
-<input type="text" id="documento" placeholder="Documento">
 <input type="text" id="nombre" placeholder="Nombre">
-<input type="text" id="proyecto" placeholder="Proyecto">
+<input type="text" id="documento" placeholder="Documento">
 <input type="email" id="correo" placeholder="Correo">
 <input type="number" id="telefono" placeholder="Teléfono">
-<input type="text" id="direccion" placeholder="Dirección">
+<input type="text" id="password" placeholder="password">
 
 <button onclick="guardar()">Guardar</button>
 </div>
 
 <table id="tabla">
 <thead>
-<tr><th>ID</th><th>Documento</th><th>Nombre</th><th>Proyecto</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr>
+<tr><th>ID</th><th>Documento</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Password</th><th>Acciones</th></tr>
 </thead>
 <tbody></tbody>
 </table>
@@ -43,12 +42,11 @@ th { background: #2c3e50; color: white; }
 <button onclick="consultarPorId()">Buscar</button>
 <hr>
 <div id="areaEdicion" style="display:none; text-align: left; max-width: 400px; margin: auto;">
-<label>Documento:</label> <input type="text" id="documento_edit" style="width:80%"><br>
 <label>Nombre:</label> <input type="text" id="nombre_edit" style="width:80%"><br>
-<label>Proyecto:</label> <input type="text" id="proyecto_edit" style="width:80%"><br>
+<label>Documento:</label> <input type="text" id="documento_edit" style="width:80%"><br>
 <label>Correo:</label> <input type="email" id="correo_edit" style="width:80%"><br>
 <label>Teléfono:</label> <input type="text" id="telefono_edit" style="width:80%"><br>
-<label>Dirección:</label> <input type="text" id="direccion_edit" style="width:80%"><br>
+<label>Password:</label> <input type="text" id="password_edit" style="width:80%"><br>
 <button class="btn-update" onclick="actualizarRegistro()">Guardar Cambios</button>
 </div>
 <p id="feedback"></p>
@@ -66,12 +64,11 @@ const tbody = document.querySelector("#tabla tbody");
 tbody.innerHTML = data.map(emp => `
 <tr>
 <td>${emp.id_emprendedor}</td>
-<td>${emp.documento}</td>
 <td>${emp.nombre}</td>
-<td>${emp.proyecto}</td>
+<td>${emp.documento}</td>
 <td>${emp.correo}</td>
 <td>${emp.telefono}</td>
-<td>${emp.direccion}</td>
+<td>${emp.password}</td>
 <td><button class="btn-borrar" onclick="eliminar(${emp.id_emprendedor})">Eliminar</button></td>
 </tr>
 `).join('');
@@ -81,12 +78,11 @@ tbody.innerHTML = data.map(emp => `
 // GUARDAR NUEVO
 const guardar = () => {
 const datos = {
-documento: document.getElementById("documento").value,
 nombre: document.getElementById("nombre").value,
-proyecto: document.getElementById("proyecto").value,
+documento: document.getElementById("documento").value,
 correo: document.getElementById("correo").value,
 telefono: document.getElementById("telefono").value,
-direccion: document.getElementById("direccion").value
+password: document.getElementById("password").value
 };
 fetch(API_URL, {
 method: 'POST',
@@ -102,12 +98,11 @@ const res = await fetch(`${API_URL}/${id}`);
 const data = await res.json();
 
 if(data && data.id_emprendedor) {
-document.getElementById('documento_edit').value = data.documento;
 document.getElementById('nombre_edit').value = data.nombre;
-document.getElementById('proyecto_edit').value = data.proyecto;
+document.getElementById('documento_edit').value = data.documento;
 document.getElementById('correo_edit').value = data.correo;
 document.getElementById('telefono_edit').value = data.telefono;
-document.getElementById('direccion_edit').value = data.direccion;
+document.getElementById('password_edit').value = data.password;
 document.getElementById('areaEdicion').style.display = 'block';
 document.getElementById('feedback').innerText = "";
 } else {
@@ -119,12 +114,11 @@ alert("ID no encontrado");
 async function actualizarRegistro() {
 const id = document.getElementById('id_busqueda').value;
 const datos = {
-documento: document.getElementById('documento_edit').value,
 nombre: document.getElementById('nombre_edit').value,
-proyecto: document.getElementById('proyecto_edit').value,
+documento: document.getElementById('documento_edit').value,
 correo: document.getElementById('correo_edit').value,
 telefono: document.getElementById('telefono_edit').value,
-direccion: document.getElementById('direccion_edit').value
+password: document.getElementById('password_edit').value
 };
 await fetch(`${API_URL}/${id}`, {
 method: 'PUT',
