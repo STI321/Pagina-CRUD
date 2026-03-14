@@ -1,0 +1,17 @@
+.login-logo {
+    width: 120px;       /* Tamaño deseado */
+    max-width: 100%;    /* No permite que sea más ancho que la tarjeta */
+    height: auto;       /* Mantiene la proporción para que no se vea aplastado */
+    display: block;
+    margin: 0 auto 20px auto; /* Centra y da espacio abajo */
+}
+
+.login-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;       /* Subí un poco el ancho de la tarjeta para que respire */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative; /* Ayuda con el z-index */
+    z-index: 10;
+}

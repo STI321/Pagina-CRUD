@@ -88,6 +88,32 @@ app.delete('/emprendedores/:id', (req, res) => {
     });
 });
 
+
+
+
+// RUTA PARA INICIAR SESIÓN (LOGIN)
+app.post('/api/login', (req, res) => {
+    const { correo, password } = req.body;
+
+    // Buscamos en la base de datos un usuario con ese correo Y esa contraseña
+    const sql = 'SELECT * FROM emprendedores WHERE correo = ? AND password = ?';
+
+    conexion.query(sql, [correo, password], (err, results) => {
+        if (err) {
+            console.error("Error en MySQL:", err);
+            return res.status(500).json({ error: 'Error en el servidor' });
+        }
+
+        if (results.length > 0) {
+            // Si hay resultados, significa que los datos son correctos
+            res.json({ mensaje: '¡Inicio de sesión exitoso!', usuario: results[0].nombre });
+        } else {
+            // Si no hay resultados, los datos están mal
+            res.status(401).json({ error: 'Correo o contraseña incorrectos' });
+        }
+    });
+});
+
 // --- INICIO DEL SERVIDOR ---
 app.listen(3000, () => {
     console.log('🚀 Servidor API corriendo en http://localhost:3000');

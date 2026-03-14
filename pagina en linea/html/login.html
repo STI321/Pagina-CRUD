@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Iniciar Sesión - Conecta Emprendedores</title>
+<style>
+body { 
+font-family: Arial, sans-serif; 
+margin: 0; 
+display: flex; 
+justify-content: center; 
+align-items: center; 
+height: 100vh; 
+overflow: hidden; 
+}
+
+/* FONTO DE PANTALLA (La foto de las personas) */
+.hero {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+z-index: -1;
+}
+.hero-img {
+width: 100%; height: 100%;
+object-fit: cover;
+filter: brightness(0.5); /* Oscurece la foto para que el login resalte */
+}
+
+/* TARJETA DE LOGIN */
+.login-card { 
+background: white; 
+padding: 30px; 
+border-radius: 15px; 
+box-shadow: 0 10px 25px rgba(0,0,0,0.3); 
+text-align: center; 
+width: 350px; 
+z-index: 10;
+}
+
+/* EL LOGO (Pequeño y centrado) */
+.login-logo {
+width: 120px; /* Aquí controlas el tamaño del logo */
+height: auto;
+margin-bottom: 15px;
+}
+
+h2 { margin-top: 0; color: #333; }
+input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+button { width: 100%; padding: 12px; background: #2ecc71; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+button:hover { background: #27ae60; }
+a { color: #3498db; text-decoration: none; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+<img src="../img/foto 1.webp" alt="Fondo" class="hero-img">
+</section>
+
+<div class="login-card">
+<img src="../img/logo.png" alt="Logo Conecta Emprendedores" class="login-logo">
+
+<h2>Iniciar Sesión</h2>
+
+<form id="login_formulario">
+<input type="email" name="correo" placeholder="Correo electrónico" required>
+<input type="password" name="password" placeholder="Contraseña" required>
+<button type="submit">Acceder</button>
+</form>
+
+<p>¿No tienes cuenta? <br> <a href="Registro.html">Regístrate aquí</a></p>
+</div>
+
+<script src="../javascript/login_enlace.js"></script>
+
+</body>
+</html>
