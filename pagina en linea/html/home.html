@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Conecta Emprendedores</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/estilos_home.css">
+
+    <!-- ICONOS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>CE.</h2>
+        <ul>
+            <li><i class="fa-solid fa-house"></i> Inicio</li>
+            <li><i class="fa-solid fa-folder"></i> Proyectos</li>
+            <li><i class="fa-solid fa-hand-holding-dollar"></i> Inversionistas</li>
+            <li><i class="fa-solid fa-rocket"></i> Emprendedores</li>
+            <li><i class="fa-solid fa-book"></i> Biblioteca</li>
+            <li><i class="fa-solid fa-newspaper"></i> Noticias</li>
+            <li><i class="fa-solid fa-bell"></i> Notificaciones</li>
+            <li><i class="fa-solid fa-envelope"></i> Mensajes</li>
+            <li><i class="fa-solid fa-user"></i> Mi Cuenta</li>
+            <button onclick="logout()">Cerrar sesión</button>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1>Bienvenido a <span style="color:#22c55e;">Conecta Emprendedores</span></h1>
+            <p>El ecosistema donde las ideas se transforman en negocios exitosos</p>
+            <button>Explorar Proyectos</button>
+        </section>
+
+        <!-- MÉTRICAS -->
+        <section class="stats">
+            <div>👥 Conexiones: 24</div>
+            <div>📩 Propuestas: 12</div>
+            <div>📊 Interés: 85%</div>
+        </section>
+
+        <!-- GRID PRINCIPAL -->
+        <section class="grid">
+
+            <!-- EMPRENDEDORES -->
+            <div class="card">
+                <h3>🚀 Emprendedores Destacados</h3>
+                <p><strong>TechGreen Solutions</strong></p>
+                <p>Energía renovable para hogares urbanos.</p>
+                <button>Conectar</button>
+            </div>
+
+            <!-- NOTICIAS -->
+            <div class="card">
+                <h3>📰 Noticias</h3>
+                <p><strong>Startup colombiana levanta inversión</strong></p>
+                <p>Nuevas oportunidades para emprendedores en LATAM.</p>
+                <button>Leer más</button>
+            </div>
+
+            <!-- NOTIFICACIONES -->
+            <div class="card">
+                <h3>🔔 Notificaciones</h3>
+                <ul>
+                    <li>📩 Nueva propuesta recibida</li>
+                    <li>👀 Un inversionista vio tu perfil</li>
+                    <li>💬 Tienes un mensaje nuevo</li>
+                </ul>
+            </div>
+
+            <!-- BIBLIOTECA -->
+            <div class="card">
+                <h3>📚 Biblioteca</h3>
+                <p><strong>Guía:</strong> Cómo atraer inversionistas</p>
+                <p><strong>Plantilla:</strong> Plan de negocio</p>
+                <button>Ver recursos</button>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- boton cerrar sesión -->
+<script>
+function logout() {
+    localStorage.removeItem("emprendedores");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
