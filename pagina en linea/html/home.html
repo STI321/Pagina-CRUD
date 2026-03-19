@@ -18,7 +18,7 @@
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-        <h2>CE.</h2>
+        <h2>Menu</h2>
         <ul>
             <li><i class="fa-solid fa-house"></i> Inicio</li>
             <li><i class="fa-solid fa-folder"></i> Proyectos</li>
@@ -29,7 +29,7 @@
             <li><i class="fa-solid fa-bell"></i> Notificaciones</li>
             <li><i class="fa-solid fa-envelope"></i> Mensajes</li>
             <li><i class="fa-solid fa-user"></i> Mi Cuenta</li>
-            <button onclick="logout()">Cerrar sesión</button>
+            <button onclick="logout()" class="boton-elegante">Cerrar sesión</button>
         </ul>
     </aside>
 
@@ -93,13 +93,13 @@
 
 </div>
 
-<!-- boton cerrar sesión -->
-<script>
-function logout() {
-    localStorage.removeItem("emprendedores");
-    window.location.href = "login.html";
-}
-</script>
+<script src="../javascript/home.js"></script> 
 
+    <script>
+    function logout() {
+        localStorage.removeItem("usuarioNombre"); // Cambiado para que coincida con home.js
+        window.location.href = "login.html";
+    }
+    </script>
 </body>
 </html>

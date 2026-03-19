@@ -59,6 +59,31 @@ body {
     color: #ef4444;
 }
 
+
+.sidebar h2 {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+
+.boton-elegante {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-elegante:hover {
+    background: linear-gradient(135deg, #66BB6A, #1B5E20);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
 /* MAIN */
 main {
     flex: 1;

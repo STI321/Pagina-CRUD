@@ -1,8 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
-    
+
+ // --- 0. PONER NOMBRE EN EL SIDEBAR ---
+    const sidebarTitulo = document.querySelector(".sidebar h2");
+    const nombreUsuario = localStorage.getItem("usuarioNombre");
+
+    if (sidebarTitulo && nombreUsuario) {
+        // Ponemos la primera letra en mayúscula
+        const nombreFormateado = nombreUsuario.charAt(0).toUpperCase() + nombreUsuario.slice(1);
+
+        // Cambiamos el texto por el nombre formateado
+        sidebarTitulo.innerText = nombreFormateado;
+
+        // Le aplicamos el color verde de tu marca
+        sidebarTitulo.style.color = "#22c55e";
+    }
+
     // --- 1. LÓGICA DE LOGIN ---
     const loginForm = document.getElementById("login_formulario");
-    
+
     if (loginForm) {
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -20,32 +35,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 const resultado = await respuesta.json();
 
                 if (respuesta.ok) {
+                    // 1. Guardamos el nombre en la memoria del navegador
+                    localStorage.setItem("usuarioNombre", resultado.nombre);
                     alert("¡Bienvenido a Conecta Emprendedores!");
-                    // Al estar ambos en la carpeta /html/, no necesitas puntos ni barras
-                    window.location.href = "home.html"; 
+                    window.location.href = "home.html";
                 } else {
-                    alert("Error: " + resultado.mensaje);
+                    alert("Error: " + (resultado.mensaje || resultado.error));
                 }
             } catch (error) {
                 console.error("Error de conexión:", error);
                 alert("No se pudo conectar con el servidor.");
             }
-        });
+        }); // Cierre del loginForm
     }
 
     // --- 2. LÓGICA DEL MENÚ (SIDEBAR) ---
     window.toggleMenu = function() {
-        // En login es <nav id="sidebar">, en home es <aside class="sidebar">
         const sidebar = document.getElementById("sidebar") || document.querySelector(".sidebar");
         if (sidebar) {
             sidebar.classList.toggle("active");
         }
     };
 
-    // --- 3. CERRAR SESIÓN (Solo para Home) ---
+    // --- 3. CERRAR SESIÓN ---
     const logoutBtn = document.querySelector(".logout");
     if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
+            localStorage.removeItem("usuarioNombre");
             window.location.href = "login.html";
         });
     }

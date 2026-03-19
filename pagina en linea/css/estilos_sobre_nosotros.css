@@ -83,14 +83,17 @@ color: black;
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow: hidden; /* Evita scrolls accidentales */
 }
 
 .background-image {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: url("foto 2.png") no-repeat center/cover;
-  filter: brightness(40%);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../img/fondo3.webp") no-repeat center/cover;
+  filter: brightness(60%);
   z-index: -1;
 }
 

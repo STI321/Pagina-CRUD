@@ -92,11 +92,11 @@ app.delete('/emprendedores/:id', (req, res) => {
 
 
 // RUTA PARA INICIAR SESIÓN (LOGIN)
+
 app.post('/api/login', (req, res) => {
     const { correo, password } = req.body;
-
-    // Buscamos en la base de datos un usuario con ese correo Y esa contraseña
-    const sql = 'SELECT * FROM emprendedores WHERE correo = ? AND password = ?';
+    // Seleccionamos el nombre de tu tabla emprendedores
+    const sql = 'SELECT nombre FROM emprendedores WHERE correo = ? AND password = ?';
 
     conexion.query(sql, [correo, password], (err, results) => {
         if (err) {
@@ -105,10 +105,10 @@ app.post('/api/login', (req, res) => {
         }
 
         if (results.length > 0) {
-            // Si hay resultados, significa que los datos son correctos
-            res.json({ mensaje: '¡Inicio de sesión exitoso!', usuario: results[0].nombre });
+            // ✅ Mantenemos éxito y enviamos el nombre real de tu BD
+            res.json({ mensaje: '¡Inicio de sesión exitoso!', nombre: results[0].nombre });
         } else {
-            // Si no hay resultados, los datos están mal
+            // ❌ Mantenemos error para que valides datos erróneos
             res.status(401).json({ error: 'Correo o contraseña incorrectos' });
         }
     });
