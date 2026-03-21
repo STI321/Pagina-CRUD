@@ -32,7 +32,7 @@ conexion.connect(function(error){
 // --- RUTAS API ---
 
 // 1. Obtener todos los emprendedores (Para cargar la tabla)
-app.get('/emprendedores', (req, res) => {
+app.get('/api/emprendedores', (req, res) => {
     const sql = 'SELECT * FROM emprendedores';
     conexion.query(sql, (err, results) => {
         if (err) {
@@ -44,7 +44,7 @@ app.get('/emprendedores', (req, res) => {
 });
 
 // 2. Obtener UN emprendedor por ID (Para la función consultarPorId)
-app.get('/emprendedores/:id', (req, res) => {
+app.get('/api/emprendedores/:id', (req, res) => {
     const { id } = req.params;
     const sql = 'SELECT * FROM emprendedores WHERE id_emprendedor = ?';
     conexion.query(sql, [id], (err, result) => {
@@ -68,18 +68,19 @@ app.post('/api/emprendedores', (req, res) => {
 });
 
 // 4. Actualizar emprendedor (PUT - Para la función actualizarRegistro)
-app.put('/emprendedores/:id', (req, res) => {
+app.put('/api/emprendedores/:id', (req, res) => {
+
     const { id } = req.params;
-    const nuevosDatos = req.body;
-    const sql = 'UPDATE emprendedores SET ? WHERE id_emprendedor = ?';
-    conexion.query(sql, [nuevosDatos, id], (err) => {
+    const { nombre, telefono } = req.body; //<-- Solo actualizamos nombre y teléfono, pero puedes agregar más campos si quieres -->
+    const sql = 'UPDATE emprendedores SET  nombre = ?, telefono = ? where id_emprendedor = ?';
+    conexion.query(sql, [nombre, telefono, id], (err) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json({ mensaje: 'Actualizado correctamente' });
     });
 });
 
 // 5. Eliminar emprendedor (DELETE - Para la función eliminar)
-app.delete('/emprendedores/:id', (req, res) => {
+app.delete('/api/emprendedores/:id', (req, res) => {
     const { id } = req.params;
     const sql = 'DELETE FROM emprendedores WHERE id_emprendedor = ?';
     conexion.query(sql, [id], (err) => {
@@ -93,10 +94,12 @@ app.delete('/emprendedores/:id', (req, res) => {
 
 // RUTA PARA INICIAR SESIÓN (LOGIN)
 
+// RUTA PARA INICIAR SESIÓN (LOGIN) 2.0 - Ahora también devuelve el ID del usuario para que el frontend sepa QUIÉN es el usuario que inició sesión
 app.post('/api/login', (req, res) => {
     const { correo, password } = req.body;
-    // Seleccionamos el nombre de tu tabla emprendedores
-    const sql = 'SELECT nombre FROM emprendedores WHERE correo = ? AND password = ?';
+
+    // CAMBIO 1: Seleccionamos también el id_emprendedor (o como se llame tu PK)
+    const sql = 'SELECT id_emprendedor, nombre FROM emprendedores WHERE correo = ? AND password = ?';
 
     conexion.query(sql, [correo, password], (err, results) => {
         if (err) {
@@ -105,11 +108,33 @@ app.post('/api/login', (req, res) => {
         }
 
         if (results.length > 0) {
-            // ✅ Mantenemos éxito y enviamos el nombre real de tu BD
-            res.json({ mensaje: '¡Inicio de sesión exitoso!', nombre: results[0].nombre });
+            // CAMBIO 2: Enviamos el ID al frontend para que sepa QUIÉN es el usuario
+            res.json({
+                mensaje: '¡Inicio de sesión exitoso!',
+                id_emprendedor: results[0].id_emprendedor, // <-- Aquí está el ID del usuario
+                nombre: results[0].nombre // <-- También enviamos el nombre para mostrarlo en "Mi Cuenta"
+            });
         } else {
-            // ❌ Mantenemos error para que valides datos erróneos
             res.status(401).json({ error: 'Correo o contraseña incorrectos' });
+        }
+    });
+});
+
+
+
+// RUTA PARA OBTENER DATOS DEL PERFIL
+app.get('/api/perfil/:id', (req, res) => {
+    const id = req.params.id;
+    const query = 'SELECT nombre, correo, telefono FROM emprendedores WHERE id_emprendedor = ?';
+
+    conexion.query(query, [id], (err, result) => {
+        if (err) {
+            return res.status(500).json({ error: "Error al obtener datos" });
+        }
+        if (result.length > 0) {
+            res.json(result[0]); // Enviamos los datos del usuario encontrado
+        } else {
+            res.status(404).json({ error: "Usuario no encontrado" });
         }
     });
 });

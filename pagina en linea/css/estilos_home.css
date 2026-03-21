@@ -84,6 +84,31 @@ body {
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
+
+/*20-03-2026*/
+/* Quitar el subrayado y color azul de los enlaces del menú */
+.sidebar ul li a {
+    text-decoration: none;
+    color: inherit; /* Hereda el color blanco/gris que ya tengas */
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Efecto hover para que se sienta interactivo */
+.sidebar ul li:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Un brillo suave */
+    cursor: pointer;
+}
+
+.sidebar i {
+    margin-right: 10px; /* Espacio entre el icono y el texto */
+    width: 20px;
+    text-align: center;
+} /* FIN SIDEBAR */
+
+
+
 /* MAIN */
 main {
     flex: 1;

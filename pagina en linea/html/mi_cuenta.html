@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Conecta Emprendedores</title>
+    <link rel="stylesheet" href="../css/estilos_home.css">
+    <link rel="stylesheet" href="../css/estilos_mi_cuenta.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <aside class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="home.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="proyectos.html"><i class="fa-solid fa-folder"></i> Proyectos</a></li>
+            <li><a href="inversores.html"><i class="fa-solid fa-hand-holding-dollar"></i> Inversionistas</a></li>
+            <li><a href="emprendedores.html"><i class="fa-solid fa-rocket"></i> Emprendedores</a></li>
+            <li><a href="recursos.html"><i class="fa-solid fa-book"></i> Biblioteca</a></li>
+            <li><a href="mi_cuenta.html"><i class="fa-solid fa-user"></i> Mi Cuenta</a></li>
+            <button onclick="logout()" class="boton-elegante">Cerrar sesión</button>
+        </ul>
+    </aside>
+
+    <main class="perfil-main">
+        <header class="perfil-header">
+            <h1>Configuración de <span style="color:#22c55e;">Perfil</span></h1>
+            <p>Gestiona tu información personal y seguridad de la cuenta.</p>
+        </header>
+
+        <section class="perfil-grid">
+            <div class="card card-perfil">
+                <h3><i class="fa-solid fa-id-card"></i> Datos Personales</h3>
+                <form id="form-mi-cuenta">
+                    <div class="form-grupo">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="correo" disabled title="El correo no se puede cambiar">
+                    </div>
+                    <div class="form-grupo">
+                        <label>Teléfono</label>
+                        <input type="text" id="telefono" placeholder="Ej: +57 300...">
+                    </div>
+                    <button type="submit" class="btn-accion">Actualizar Datos</button>
+                </form>
+            </div>
+
+            <div class="card card-perfil">
+                <h3><i class="fa-solid fa-shield-halved"></i> Seguridad</h3>
+                <p>Mantén tu cuenta protegida cambiando tu contraseña periódicamente.</p>
+                <div class="form-grupo">
+                    <label>Nueva Contraseña</label>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="button" class="btn-secundario">Cambiar Contraseña</button>
+                <div id="mensaje-respuesta"></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../javascript/perfil.js"></script>  /!-- Archivo JavaScript para manejar la lógica del perfil --/
+</body>
+</html>
