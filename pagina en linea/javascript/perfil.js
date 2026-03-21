@@ -84,3 +84,38 @@ function logout() {
         window.location.href = 'login.html'; 
     }
 }
+
+// --- ACTUALIZAR CONTRASEÑA (Seguridad) ---
+async function cambiarPassword() {
+    // 1. Obtenemos el ID del usuario que inició sesión
+    const id = localStorage.getItem('id_emprendedor');
+    
+    // 2. Capturamos lo que escribió en el cuadro de contraseña
+    // (Asegúrate de que en tu HTML el input tenga id="password")
+    const nuevaPassword = document.getElementById('password').value; 
+
+    // 3. Validamos que la contraseña sea segura (mínimo 6 caracteres)
+    if (nuevaPassword.length < 6) {
+        alert("La contraseña debe tener al menos 6 caracteres.");
+        return;
+    }
+
+    try {
+        // 4. Enviamos la nueva clave a la ruta que acabas de crear en tu server.js
+        const response = await fetch(`http://localhost:3000/api/perfil/password/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: nuevaPassword })
+        });
+
+        if (response.ok) {
+            alert("¡Contraseña actualizada con éxito! 🛡️");
+            document.getElementById('password').value = ""; // Limpiamos el cuadro para que no se quede ahí escrita
+        } else {
+            alert("Hubo un error al actualizar la contraseña");
+        }
+    } catch (error) {
+        console.error("Error de conexión:", error);
+        alert("No se pudo conectar con el servidor.");
+    }
+}

@@ -79,6 +79,22 @@ app.put('/api/emprendedores/:id', (req, res) => {
     });
 });
 
+// Actualizar contraseña (Seguridad)
+app.put('/api/perfil/password/:id', (req, res) => {
+    const { id } = req.params;
+    const { password } = req.body; // Recibimos la nueva clave
+    const sql = 'UPDATE emprendedores SET password = ? WHERE id_emprendedor = ?';
+
+    conexion.query(sql, [password, id], (err) => {
+        if (err) {
+            console.error("Error al cambiar contraseña:", err);
+            return res.status(500).json({ error: 'Error en la base de datos' });
+        }
+        res.json({ mensaje: 'Contraseña actualizada correctamente' });
+    });
+});
+
+
 // 5. Eliminar emprendedor (DELETE - Para la función eliminar)
 app.delete('/api/emprendedores/:id', (req, res) => {
     const { id } = req.params;
